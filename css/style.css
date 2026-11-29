@@ -6,8 +6,13 @@
     --color-accent: #946b45;
     --color-border: #ded4c5;
 }
-
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
 body {
     background-color: var(--color-background);
     color: var(--color-text);
+    margin: 0;
 }
