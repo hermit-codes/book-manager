@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+.venv/
+
+# Environment variables and secrets
+.env
+.env.*
+
+# Flask
+instance/
+
+# SQLite databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Development caches
+.ruff_cache/
+.pytest_cache/
+
+# Editor
+.vscode/
+
+# Operating system
+.DS_Store
+Thumbs.db
