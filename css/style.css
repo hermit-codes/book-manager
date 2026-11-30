@@ -5,6 +5,8 @@
     --color-text-muted: #786b5d;
     --color-accent: #946b45;
     --color-border: #ded4c5;
+    --font-heading: Georgia, "Times New Roman", serif;
+    --font-body: Arial, Helvetica, sans-serif;
 }
 *,
 *::before,
@@ -15,4 +17,14 @@ body {
     background-color: var(--color-background);
     color: var(--color-text);
     margin: 0;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--font-heading);
+    line-height: 1.2;
 }
