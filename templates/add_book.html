@@ -1,12 +1,148 @@
 {% extends "base.html" %}
 
-{% block title %}
-    Add Book | Book Manager
-{% endblock %}
+{% block title %}Add Book | Book Manager{% endblock %}
 
 {% block content %}
-    <section id="add-book">
+<section class="add-book">
+    <a class="back-link" href="{{ url_for('library') }}">
+        &larr; Back to Library
+    </a>
+
+    <div class="form-card">
         <h2>Add a New Book</h2>
-        <p>Expand your personal book collection</p>
-    </section>
+        <p>Expand your personal book collection.</p>
+
+        <form
+            class="book-form"
+            action="{{ url_for('add_book') }}"
+            method="post"
+        >
+            <fieldset class="form-section">
+                <legend>Book Information</legend>
+
+                <div class="form-group">
+                    <label for="title">Book Title *</label>
+                    <input
+                        type="text"
+                        id="title"
+                        name="title"
+                        maxlength="200"
+                        required
+                    />
+                </div>
+
+                <div class="form-group">
+                    <label for="author">Author *</label>
+                    <input
+                        type="text"
+                        id="author"
+                        name="author"
+                        maxlength="200"
+                        required
+                    />
+                </div>
+
+                <div class="form-group">
+                    <label for="genre">Genre</label>
+                    <input
+                        type="text"
+                        id="genre"
+                        name="genre"
+                        maxlength="100"
+                    />
+                </div>
+
+                <div class="form-group">
+                    <label for="total_pages">Total Pages</label>
+                    <input
+                        type="number"
+                        id="total_pages"
+                        name="total_pages"
+                        min="1"
+                        step="1"
+                    />
+                </div>
+            </fieldset>
+
+            <fieldset class="form-section">
+                <legend>Reading Information</legend>
+
+                <div class="form-group">
+                    <label for="status">Reading Status</label>
+                    <select id="status" name="status">
+                        <option value="Not Started">
+                            Not Started
+                        </option>
+                        <option value="Currently Reading">
+                            Currently Reading
+                        </option>
+                        <option value="Finished">
+                            Finished
+                        </option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="pages_read">Pages Read</label>
+                    <input
+                        type="number"
+                        id="pages_read"
+                        name="pages_read"
+                        min="0"
+                        step="1"
+                        value="0"
+                    />
+                </div>
+            </fieldset>
+
+            <fieldset class="form-section">
+                <legend>Personal Thoughts</legend>
+
+                <div class="form-group">
+                    <label for="rating">Rating</label>
+                    <select id="rating" name="rating">
+                        <option value="">Not rated yet</option>
+
+                        {% for half_star in range(1, 11) %}
+                            {% set rating = half_star / 2 %}
+                            <option value="{{ rating }}">
+                                {{ rating }} / 5
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="personal_blurb">
+                        Personal Blurb
+                    </label>
+                    <textarea
+                        id="personal_blurb"
+                        name="personal_blurb"
+                        rows="5"
+                        maxlength="2000"
+                        placeholder="What did you love or dislike about this book?"
+                    ></textarea>
+                </div>
+            </fieldset>
+
+            <div class="form-actions">
+                <a
+                    class="back-link"
+                    href="{{ url_for('library') }}"
+                >
+                    Cancel
+                </a>
+
+                <button
+                    class="button-primary"
+                    type="submit"
+                    disabled
+                >
+                    Save Book
+                </button>
+            </div>
+        </form>
+    </div>
+</section>
 {% endblock %}
