@@ -4,16 +4,27 @@
 
 {% block content %}
 <section id="library">
-    <h2>My Library</h2>
-    <p>Your personal book collection — {{ books | length }} books</p>
+    <div class="library-header">
+        <div>
+            <h2>My Library</h2>
+            <p>Your personal book collection —
+            {{ books | length }} {{"book" if books | length == 1 else "books"}}</p>
+        </div>
+        <a href="{{url_for('add_book')}}" class="button-primary">+ Add Book</a>
+    </div>
 
     <div class="book-collection">
         {% for book in books %}
             {% include "components/book_card.html" %}
         {% else %}
-            <p class="empty-library">
-                Your library is empty. Add your first book to get started.
-            </p>
+            <div class="empty-library">
+                <h3>Your library is empty</h3>
+                <p>Every great reading journey begins with a single book.</p>
+
+                <a class="button-primary" href="{{ url_for('add_book') }}">
+                    Add Your First Book
+                </a>
+            </div>
         {% endfor %}
     </div>
 </section>

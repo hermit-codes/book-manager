@@ -133,13 +133,34 @@ main h2 {
     gap: 1.5rem;
     margin-top: 1.5rem;
 }
+/* Empty library */
+
 .empty-library {
     grid-column: 1 / -1;
+    background-color: #fffaf1;
+    border: 1px dashed #ded4c5;
+    border-radius: 12px;
     text-align: center;
-    color: var(--color-text-muted);
-    padding: 2rem;
+    padding: 3rem 1.5rem;
 }
 
+.empty-library h3 {
+    font-size: 1.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.empty-library p {
+    color: #786b5d;
+    margin-bottom: 1.5rem;
+}
+
+.book-title-link:focus-visible,
+.book-cover-link:focus-visible,
+.back-link:focus-visible {
+    outline: 2px solid #946b45;
+    outline-offset: 4px;
+    border-radius: 4px;
+}
 /* Book title links */
 
 .book-title-link {
@@ -396,6 +417,47 @@ main h2 {
     font-size: 0.9rem;
     font-style: italic;
     line-height: 1.6;
+}
+
+/* Library header */
+
+.library-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.library-header p {
+    color: #786b5d;
+}
+
+/* Primary buttons */
+
+.button-primary {
+    display: inline-block;
+    background-color: #946b45;
+    color: #ffffff;
+    padding: 0.75rem 1.25rem;
+    border: none;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.button-primary:hover {
+    background-color: #795435;
+}
+
+.button-primary:focus-visible {
+    outline: 2px solid #946b45;
+    outline-offset: 4px;
 }
 
 footer {
