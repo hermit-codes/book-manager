@@ -218,6 +218,96 @@ main h2 {
     font-weight: 600;
     margin: 0;
 }
+/* Book covers */
+
+.book-cover-link {
+    display: block;
+    margin-bottom: 1rem;
+}
+
+.book-cover {
+    display: block;
+    width: 100%;
+    max-width: 180px;
+    aspect-ratio: 2 / 3;
+    object-fit: contain;
+    background-color: #ebe2d3;
+    border-radius: 6px;
+    margin: 0 auto;
+    transition: transform 0.2s ease;
+}
+
+.book-cover-link:hover .book-cover {
+    transform: translateY(-3px);
+}
+
+.book-details-header {
+    display: flex;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+}
+
+.book-details-cover {
+    width: 150px;
+    max-width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: contain;
+    background-color: #ebe2d3;
+    border-radius: 6px;
+}
+
+.book-details-summary {
+    flex: 1 1 200px;
+    min-width: 0;
+}
+
+/* Book ratings */
+
+.book-rating {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0.75rem 0;
+}
+
+.rating-stars {
+    display: inline-flex;
+    gap: 0.15rem;
+    line-height: 1;
+}
+
+.rating-star {
+    font-size: 1.25rem;
+}
+
+.star-full {
+    color: #946b45;
+}
+
+.star-empty {
+    color: #ded4c5;
+}
+
+.star-half {
+    background: linear-gradient(to right, #946b45 50%, #ded4c5 50%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.rating-value {
+    color: #786b5d;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.rating-unrated {
+    color: #786b5d;
+    font-size: 0.875rem;
+    font-style: italic;
+}
 
 footer {
     background-color: var(--color-surface);

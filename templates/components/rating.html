@@ -1,0 +1,25 @@
+<div class="book-rating">
+    {% if book.rating is not none %}
+        <span
+            class="rating-stars"
+            role="img"
+            aria-label="{{ book.rating }} out of 5 stars"
+        >
+            {% for star in range(1, 6) %}
+                {% if book.rating >= star %}
+                    <span class="rating-star star-full">&#9733;</span>
+                {% elif book.rating >= star - 0.5 %}
+                    <span class="rating-star star-half">&#9733;</span>
+                {% else %}
+                    <span class="rating-star star-empty">&#9733;</span>
+                {% endif %}
+            {% endfor %}
+        </span>
+
+        <span class="rating-value">
+            {{ "%.1f" | format(book.rating) }} / 5
+        </span>
+    {% else %}
+        <span class="rating-unrated">Not rated yet</span>
+    {% endif %}
+</div>

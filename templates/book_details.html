@@ -20,6 +20,7 @@
                 <h2>{{ book.title }}</h2>
                 <p class="book-details-author">{{ book.author }}</p>
                 <p class="book-details-genre">{{ book.genre }}</p>
+                {% include "components/rating.html" %}
 
                 {% if book.status == "Currently Reading" %}
                     <span class="book-status status-reading">
