@@ -47,6 +47,7 @@
                         {{ book.status }}
                     </span>
                 {% endif %}
+                {% include "components/reading_progress.html" %}
             </article>
         {% else %}
             <p class="empty-library">

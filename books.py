@@ -10,6 +10,7 @@ books = [
         "rating": 4.5,
         "is_finished": False,
         "personal_blurb": None,
+        "cover_image": "images/covers/dune.avif",
     },
     {
         "id": 2,
@@ -22,6 +23,7 @@ books = [
         "rating": None,
         "is_finished": False,
         "personal_blurb": None,
+        "cover_image": "images/covers/dracula.avif",
     },
     {
         "id": 3,
@@ -34,6 +36,7 @@ books = [
         "rating": 5.0,
         "is_finished": True,
         "personal_blurb": "A powerful exploration of surveillance and control",
+        "cover_image": None,
     },
 ]
 
@@ -59,6 +62,18 @@ def get_book_by_id(collection, book_id):
         if book["id"] == book_id:
             return book
     return None
+
+
+def get_reading_progress(book):
+    total_pages = book["total_pages"]
+    pages_read = book["pages_read"]
+
+    if total_pages <= 0:
+        return None
+
+    percentage = (pages_read * 100) // total_pages
+
+    return max(0, min(percentage, 100))
 
 
 if __name__ == "__main__":

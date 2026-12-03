@@ -1,0 +1,29 @@
+{% set progress = book | reading_progress %}
+
+<div class="reading-progress">
+    {% if progress is not none %}
+        <div class="reading-progress-header">
+            <span>Reading progress</span>
+            <span class="reading-progress-percentage">
+                {{ progress }}%
+            </span>
+        </div>
+
+        <progress
+            class="reading-progress-bar{% if progress == 100 %} progress-complete{% endif %}"
+            value="{{ progress }}"
+            max="100"
+            aria-label="Reading progress for {{ book.title }}"
+        >
+            {{ progress }}%
+        </progress>
+
+        <p class="reading-progress-pages">
+            {{ book.pages_read }} of {{ book.total_pages }} pages read
+        </p>
+    {% else %}
+        <p class="reading-progress-pages">
+            Total page count unavailable.
+        </p>
+    {% endif %}
+</div>

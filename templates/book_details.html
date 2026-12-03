@@ -43,18 +43,7 @@
         </div>
 
         <div class="book-details-section">
-            <h3>Book Information</h3>
-
-            <dl class="book-metadata">
-                <dt>Genre</dt>
-                <dd>{{ book.genre }}</dd>
-
-                <dt>Total Pages</dt>
-                <dd>{{ book.total_pages }}</dd>
-
-                <dt>Pages Read</dt>
-                <dd>{{ book.pages_read }}</dd>
-            </dl>
+        {% include "components/reading_progress.html" %}
         </div>
     </div>
 </section>

@@ -1,7 +1,8 @@
 from flask import Flask, abort, render_template
-from books import books, get_book_by_id
+from books import books, get_book_by_id, get_reading_progress
 
 app = Flask(__name__)
+app.add_template_filter(get_reading_progress, "reading_progress")
 
 
 @app.route("/")
