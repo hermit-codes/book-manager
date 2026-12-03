@@ -133,7 +133,12 @@ main h2 {
     gap: 1.5rem;
     margin-top: 1.5rem;
 }
-
+.empty-library {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: var(--color-text-muted);
+    padding: 2rem;
+}
 footer {
     background-color: var(--color-surface);
     border-top: 1px solid var(--color-border);
