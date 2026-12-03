@@ -33,6 +33,23 @@ books = [
         "personal_blurb": "A powerful exploration of surveillance and control",
     },
 ]
-for book in books:
+
+
+# Displays ONE book
+def display_book(book):
     print(f"{book['title']} by {book['author']}")
-print(f"Total Books: {len(books)}")
+
+
+# Iterates thru our books
+def display_collection(collection):
+    for book in collection:
+        display_book(book)
+
+
+# Returns the collection size
+def get_total_books(collection):
+    return len(collection)
+
+
+display_collection(books)
+print(f"Total Books: {get_total_books(books)}")
