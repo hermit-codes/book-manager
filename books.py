@@ -33,7 +33,6 @@ books = [
         "personal_blurb": "A powerful exploration of surveillance and control",
     },
 ]
-print(f"{books[0]['title']} by {books[0]['author']}")
-print(f"{books[1]['title']} by {books[1]['author']}")
-print(f"{books[2]['title']} by {books[2]['author']}")
+for book in books:
+    print(f"{book['title']} by {book['author']}")
 print(f"Total Books: {len(books)}")
