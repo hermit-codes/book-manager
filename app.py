@@ -1,4 +1,4 @@
-from flask import Flask, abort, render_template
+from flask import Flask, abort, render_template, request
 from books import books, get_book_by_id, get_reading_progress, group_books_by_status
 
 app = Flask(__name__)
@@ -19,8 +19,11 @@ def library():
     )
 
 
-@app.route("/books/add")
+@app.route("/books/add", methods=["GET", "POST"])
 def add_book():
+    if request.method == "POST":
+        return "Book form submitted successfully!"
+
     return render_template("add_book.html")
 
 
