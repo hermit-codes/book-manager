@@ -7,6 +7,12 @@
     --color-border: #ded4c5;
     --font-heading: Georgia, "Times New Roman", serif;
     --font-body: Arial, Helvetica, sans-serif;
+    --color-reading-bg: #f1e2c6;
+    --color-reading-text: #805b24;
+    --color-not-started-bg: #e9e3da;
+    --color-not-started-text: #655e55;
+    --color-finished-bg: #dce8d8;
+    --color-finished-text: #3f6340;
 }
 *,
 *::before,
@@ -87,4 +93,25 @@ main h2 {
     color: var(--color-text-muted);
     font-size: 0.875rem;
     margin: 0 0 0.75rem;
+}
+
+.book-status {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.status-reading {
+    background-color: var(--color-reading-bg);
+    color: var(--color-reading-text);
+}
+.status-not-started {
+    background-color: var(--color-not-started-bg);
+    color: var(--color-not-started-text);
+}
+.status-finished {
+    background-color: var(--color-finished-bg);
+    color: var(--color-finished-text);
 }
