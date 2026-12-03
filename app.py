@@ -1,5 +1,5 @@
-from flask import Flask, render_template
-from books import books
+from flask import Flask, abort, render_template
+from books import books, get_book_by_id
 
 app = Flask(__name__)
 
@@ -17,3 +17,13 @@ def library():
 @app.route("/books/add")
 def add_book():
     return render_template("add_book.html")
+
+
+@app.route("/books/<int:book_id>")
+def book_details(book_id):
+    book = get_book_by_id(books, book_id)
+
+    if book is None:
+        abort(404)
+
+    return f"{book['title']} by {book['author']}"
