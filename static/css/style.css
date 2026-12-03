@@ -370,6 +370,34 @@ main h2 {
     margin-top: 0.5rem;
 }
 
+/* Personal blurbs */
+
+.personal-blurb-heading {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+}
+
+.personal-blurb-text {
+    background-color: #f4efe6;
+    border-left: 3px solid #946b45;
+    border-radius: 0 6px 6px 0;
+    padding: 1rem 1.25rem;
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    color: #65513c;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.personal-blurb-empty {
+    color: #786b5d;
+    font-size: 0.9rem;
+    font-style: italic;
+    line-height: 1.6;
+}
+
 footer {
     background-color: var(--color-surface);
     border-top: 1px solid var(--color-border);

@@ -1,0 +1,13 @@
+<section class="personal-blurb">
+    <h3 class="personal-blurb-heading">Personal Blurb</h3>
+
+    {% if book.personal_blurb and book.personal_blurb | trim %}
+        <p class="personal-blurb-text">
+            {{ book.personal_blurb }}
+        </p>
+    {% else %}
+        <p class="personal-blurb-empty">
+            No personal thoughts recorded yet.
+        </p>
+    {% endif %}
+</section>
