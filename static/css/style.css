@@ -539,6 +539,149 @@ main h2 {
     box-shadow: 0 4px 0 #795435;
 }
 
+/* Book form layout */
+
+.add-book {
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+.form-card {
+    background-color: #fffaf1;
+    border: 1px solid #ded4c5;
+    border-radius: 12px;
+    padding: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+.form-card > h2 {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+.form-card > p {
+    color: #786b5d;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+}
+
+.book-form {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+/* Form sections */
+
+.form-section {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+    min-width: 0;
+    border: none;
+    border-top: 1px solid #ded4c5;
+    padding: 1.25rem 0 0;
+    margin: 0;
+}
+
+.form-section legend {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: #352b24;
+    padding-right: 0.75rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-width: 0;
+}
+
+.form-group label {
+    color: #352b24;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+/* Form controls */
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 0.75rem;
+    border: 1px solid #c8bbab;
+    border-radius: 6px;
+    background-color: #fffdf8;
+    color: #352b24;
+    font-family: inherit;
+    font-size: 1rem;
+    line-height: 1.5;
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #786b5d;
+}
+
+.form-group textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
+.form-group select {
+    cursor: pointer;
+}
+
+/* Form control focus states */
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: 2px solid #946b45;
+    outline-offset: 2px;
+    border-color: #946b45;
+    box-shadow: 0 0 0 4px rgba(148, 107, 69, 0.12);
+}
+
+/* Form actions */
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    border-top: 1px solid #ded4c5;
+    padding-top: 1.5rem;
+}
+
+.form-actions .back-link {
+    margin: 0;
+}
+
+.form-actions .button-primary {
+    min-height: 44px;
+    padding: 0.75rem 1.5rem;
+}
+
+.button-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.button-primary:disabled:hover {
+    background-color: #946b45;
+}
+
 footer {
     background-color: var(--color-surface);
     border-top: 1px solid var(--color-border);
@@ -555,6 +698,9 @@ footer {
     }
     main {
         padding: 1.5rem;
+    }
+    .form-section:nth-of-type(2) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
@@ -596,5 +742,27 @@ footer {
     .shelf-track .book-card {
         flex-basis: 180px;
         width: 180px;
+    }
+    .form-card {
+        padding: 1.25rem;
+    }
+
+    .form-card > h2 {
+        font-size: 1.75rem;
+    }
+
+    .form-section legend {
+        font-size: 1.2rem;
+    }
+
+    .form-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .form-actions .button-primary,
+    .form-actions .back-link {
+        width: 100%;
+        text-align: center;
     }
 }
