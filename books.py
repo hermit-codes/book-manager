@@ -76,6 +76,24 @@ def get_reading_progress(book):
     return max(0, min(percentage, 100))
 
 
+def group_books_by_status(collection):
+    shelves = {
+        "Currently Reading": [],
+        "Not Started": [],
+        "Finished": [],
+    }
+
+    for book in collection:
+        status = book["status"]
+
+        if status in shelves:
+            shelves[status].append(book)
+        else:
+            shelves.setdefault("Other", []).append(book)
+
+    return shelves
+
+
 if __name__ == "__main__":
     display_collection(books)
     print(f"Total Books: {get_total_books(books)}")

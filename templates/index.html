@@ -7,24 +7,22 @@
     <div class="library-header">
         <div>
             <h2>My Library</h2>
-            <p>Your personal book collection —
-            {{ books | length }} {{"book" if books | length == 1 else "books"}}</p>
+            <p>
+                Your personal book collection —
+                {{ books | length }}
+                {{ "book" if books | length == 1 else "books" }}
+            </p>
         </div>
-        <a href="{{url_for('add_book')}}" class="button-primary">+ Add Book</a>
+
+        <a class="button-primary" href="{{ url_for('add_book') }}">
+            + Add Book
+        </a>
     </div>
 
-    <div class="book-collection">
-        {% for book in books %}
-            {% include "components/book_card.html" %}
-        {% else %}
-            <div class="empty-library">
-                <h3>Your library is empty</h3>
-                <p>Every great reading journey begins with a single book.</p>
-
-                <a class="button-primary" href="{{ url_for('add_book') }}">
-                    Add Your First Book
-                </a>
-            </div>
+    <div class="library-shelves">
+        {% for shelf_name, shelf_books in shelves.items() %}
+            {% set shelf_id = loop.index %}
+            {% include "components/book_shelf.html" %}
         {% endfor %}
     </div>
 </section>

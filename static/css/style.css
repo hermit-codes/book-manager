@@ -460,6 +460,85 @@ main h2 {
     outline-offset: 4px;
 }
 
+/* Library bookshelves */
+
+.library-shelves {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+}
+
+.book-shelf {
+    min-width: 0;
+}
+
+.shelf-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.shelf-heading h3 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.5rem;
+}
+
+.shelf-count {
+    color: #786b5d;
+    font-size: 0.875rem;
+    flex-shrink: 0;
+}
+
+/* Scrollable bookshelf */
+
+.shelf-scroll {
+    overflow-x: auto;
+    padding-bottom: 0.75rem;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: 0.5rem;
+    scrollbar-width: thin;
+    scrollbar-color: #b8956f #ebe2d3;
+}
+
+.shelf-track {
+    display: flex;
+    align-items: stretch;
+    gap: 1.25rem;
+    width: max-content;
+    min-width: 100%;
+    padding: 0.5rem 0.5rem 0.75rem;
+    border-bottom: 10px solid #946b45;
+    box-shadow: 0 4px 0 #795435;
+}
+
+.shelf-track .book-card {
+    flex: 0 0 220px;
+    width: 220px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    scroll-snap-align: start;
+}
+
+.shelf-scroll:focus-visible {
+    outline: 2px solid #946b45;
+    outline-offset: 4px;
+}
+
+/* Empty bookshelf */
+
+.shelf-empty {
+    padding: 2rem 1rem;
+    background-color: #fffaf1;
+    color: #786b5d;
+    text-align: center;
+    font-style: italic;
+    border-bottom: 10px solid #946b45;
+    border-radius: 6px 6px 0 0;
+    box-shadow: 0 4px 0 #795435;
+}
+
 footer {
     background-color: var(--color-surface);
     border-top: 1px solid var(--color-border);
@@ -501,5 +580,21 @@ footer {
     }
     .book-card {
         padding: 1.25rem;
+    }
+    .library-shelves {
+        gap: 2rem;
+    }
+
+    .shelf-heading h3 {
+        font-size: 1.25rem;
+    }
+
+    .shelf-track {
+        gap: 0.75rem;
+    }
+
+    .shelf-track .book-card {
+        flex-basis: 180px;
+        width: 180px;
     }
 }

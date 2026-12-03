@@ -1,0 +1,29 @@
+<section class="book-shelf" aria-labelledby="shelf-{{ shelf_id }}">
+    <div class="shelf-heading">
+        <h3 id="shelf-{{ shelf_id }}">{{ shelf_name }}</h3>
+
+        <span class="shelf-count">
+            {{ shelf_books | length }}
+            {{ "book" if shelf_books | length == 1 else "books" }}
+        </span>
+    </div>
+
+    {% if shelf_books %}
+        <div
+            class="shelf-scroll"
+            role="region"
+            aria-labelledby="shelf-{{ shelf_id }}"
+            tabindex="0"
+        >
+            <div class="shelf-track">
+                {% for book in shelf_books %}
+                    {% include "components/book_card.html" %}
+                {% endfor %}
+            </div>
+        </div>
+    {% else %}
+        <div class="shelf-empty">
+            No books on this shelf yet.
+        </div>
+    {% endif %}
+</section>
