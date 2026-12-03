@@ -51,5 +51,6 @@ def get_total_books(collection):
     return len(collection)
 
 
-display_collection(books)
-print(f"Total Books: {get_total_books(books)}")
+if __name__ == "__main__":
+    display_collection(books)
+    print(f"Total Books: {get_total_books(books)}")
