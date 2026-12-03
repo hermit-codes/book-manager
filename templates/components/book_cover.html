@@ -1,0 +1,8 @@
+<img
+    class="{{ cover_class | default('book-cover') }}"
+    src="{{ url_for('static', filename=book.cover_image or 'images/covers/placeholder.svg') }}"
+    alt="Cover of {{ book.title }}"
+    {% if cover_class | default('book-cover') == 'book-cover' %}
+        loading="lazy"
+    {% endif %}
+/>

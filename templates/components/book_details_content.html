@@ -1,0 +1,21 @@
+<div class="book-details-header">
+    {% set cover_class = "book-details-cover" %}
+    {% include "components/book_cover.html" %}
+
+    <div class="book-details-summary">
+        <h2>{{ book.title }}</h2>
+        <p class="book-details-author">{{ book.author }}</p>
+        <p class="book-details-genre">{{ book.genre }}</p>
+
+        {% include "components/rating.html" %}
+        {% include "components/book_status.html" %}
+    </div>
+</div>
+
+<div class="book-details-section">
+    {% include "components/reading_progress.html" %}
+</div>
+
+<div class="book-details-section">
+    {% include "components/personal_blurb.html" %}
+</div>

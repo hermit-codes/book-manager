@@ -9,46 +9,7 @@
 
     <div class="book-collection">
         {% for book in books %}
-            <article class="book-card">
-                <a href="{{ url_for('book_details', book_id=book.id) }}"
-                class="book-cover-link">
-                    <img
-                        class="book-cover"
-                        src="{{ url_for('static', filename=book.cover_image or 'images/covers/placeholder.svg') }}"
-                        alt="Cover of {{ book.title }}"
-                        loading="lazy"
-                    />
-                </a>
-                <h3><a
-                    class="book-title-link"
-                    href="{{ url_for('book_details', book_id=book.id) }}"
-                    >
-                    {{ book.title }}
-                </a>
-                </h3>
-                <p class="book-author">{{ book.author }}</p>
-                <p class="book-genre">{{ book.genre }}</p>
-                {% include "components/rating.html" %}
-
-                {% if book.status == "Currently Reading" %}
-                    <span class="book-status status-reading">
-                        {{ book.status }}
-                    </span>
-                {% elif book.status == "Not Started" %}
-                    <span class="book-status status-not-started">
-                        {{ book.status }}
-                    </span>
-                {% elif book.status == "Finished" %}
-                    <span class="book-status status-finished">
-                        {{ book.status }}
-                    </span>
-                {% else %}
-                    <span class="book-status">
-                        {{ book.status }}
-                    </span>
-                {% endif %}
-                {% include "components/reading_progress.html" %}
-            </article>
+            {% include "components/book_card.html" %}
         {% else %}
             <p class="empty-library">
                 Your library is empty. Add your first book to get started.

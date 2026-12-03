@@ -1,0 +1,17 @@
+{% if book.status == "Currently Reading" %}
+    <span class="book-status status-reading">
+        {{ book.status }}
+    </span>
+{% elif book.status == "Not Started" %}
+    <span class="book-status status-not-started">
+        {{ book.status }}
+    </span>
+{% elif book.status == "Finished" %}
+    <span class="book-status status-finished">
+        {{ book.status }}
+    </span>
+{% else %}
+    <span class="book-status">
+        {{ book.status }}
+    </span>
+{% endif %}
