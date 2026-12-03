@@ -4,14 +4,14 @@
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>Book Manager</title>
-        <link rel="stylesheet" href="css/style.css" />
+        <link rel="stylesheet" href="{{url_for('static', filename='css/style.css')}}" />
     </head>
     <body>
         <header>
             <h1>Book Manager</h1>
             <nav>
-                <a href="#library">Library</a>
-                <a href="#addbook">Add Book</a>
+                <a href="{{url_for('library')}}">Library</a>
+                <a href="{{url_for('add_book')}}">Add Book</a>
             </nav>
         </header>
         <main>
@@ -47,6 +47,6 @@
             </section>
         </main>
         <footer>&copy; 2026 Book Manager</footer>
-        <script src="js/main.js"></script>
+        <script src="{{url_for('static', filename='js/main.js')}}"></script>
     </body>
 </html>

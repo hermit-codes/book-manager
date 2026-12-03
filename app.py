@@ -1,16 +1,16 @@
-from flask import Flask
+from flask import Flask, render_template
 
 app = Flask(__name__)
 
 
 @app.route("/")
 def home():
-    return "Welcome to Book Manager!"
+    return render_template("index.html")
 
 
 @app.route("/library")
 def library():
-    return "My Library"
+    return render_template("index.html")
 
 
 @app.route("/books/add")
