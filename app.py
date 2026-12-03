@@ -16,4 +16,4 @@ def library():
 
 @app.route("/books/add")
 def add_book():
-    return "Add a new book"
+    return render_template("add_book.html")

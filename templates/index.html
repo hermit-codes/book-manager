@@ -1,56 +1,42 @@
-<!doctype html>
-<html lang="en">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Book Manager</title>
-        <link rel="stylesheet" href="{{url_for('static', filename='css/style.css')}}" />
-    </head>
-    <body>
-        <header>
-            <h1>Book Manager</h1>
-            <nav>
-                <a href="{{url_for('library')}}">Library</a>
-                <a href="{{url_for('add_book')}}">Add Book</a>
-            </nav>
-        </header>
-        <main>
-            <section id="library">
-                <h2>My library</h2>
-                <p>Your personal book collection &mdash; {{books | length }} books</p>
-                <div class="book-collection">
-                    {% for book in books%}
-                        <article class="book-card">
-                            <h3>{{book.title}}</h3>
-                            <p class="book-author">{{book.author}}</p>
-                            <p class="book-genre">{{book.genre}}</p>
-                            {% if book.status == "Currently Reading" %}
-                                <span class="book-status status-reading">
-                                    {{ book.status }}
-                                </span>
-                            {% elif book.status == "Not Started" %}
-                                <span class="book-status status-not-started">
-                                    {{ book.status }}
-                                </span>
-                            {% elif book.status == "Finished" %}
-                                <span class="book-status status-finished">
-                                    {{ book.status }}
-                                </span>
-                            {% else %}
-                                <span class="book-status">
-                                    {{ book.status }}
-                                </span>
-                            {% endif %}
-                        </article>
-                    {% else %}
-                        <p class="empty-library">
-                            Your library is empty. Add your first book to get started.
-                        </p>
-                    {% endfor %}
-                </div>
-            </section>
-        </main>
-        <footer>&copy; 2026 Book Manager</footer>
-        <script src="{{url_for('static', filename='js/main.js')}}"></script>
-    </body>
-</html>
+{% extends "base.html" %}
+
+{% block title %}My Library | Book Manager{% endblock %}
+
+{% block content %}
+<section id="library">
+    <h2>My Library</h2>
+    <p>Your personal book collection — {{ books | length }} books</p>
+
+    <div class="book-collection">
+        {% for book in books %}
+            <article class="book-card">
+                <h3>{{ book.title }}</h3>
+                <p class="book-author">{{ book.author }}</p>
+                <p class="book-genre">{{ book.genre }}</p>
+
+                {% if book.status == "Currently Reading" %}
+                    <span class="book-status status-reading">
+                        {{ book.status }}
+                    </span>
+                {% elif book.status == "Not Started" %}
+                    <span class="book-status status-not-started">
+                        {{ book.status }}
+                    </span>
+                {% elif book.status == "Finished" %}
+                    <span class="book-status status-finished">
+                        {{ book.status }}
+                    </span>
+                {% else %}
+                    <span class="book-status">
+                        {{ book.status }}
+                    </span>
+                {% endif %}
+            </article>
+        {% else %}
+            <p class="empty-library">
+                Your library is empty. Add your first book to get started.
+            </p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
