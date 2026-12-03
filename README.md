@@ -24,7 +24,7 @@ A personal book management application for organizing, tracking, and managing a 
 
 - [x] 01 — Static book collection website
 - [x] 02 — Flask application
-- [ ] 03 — Dynamic book collection
+- [x] 03 — Dynamic book collection
 - [ ] 04 — Add books
 - [ ] 05 — Persistent database storage
 - [ ] 06 — Edit and delete books
