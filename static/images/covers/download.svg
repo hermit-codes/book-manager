@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 450">
+    <rect width="300" height="450" fill="#ebe2d3"></rect>
+
+    <g fill="none" stroke="#946b45" stroke-width="5" stroke-linejoin="round">
+        <path d="M150 155
+                 Q110 130 65 145
+                 V255
+                 Q110 240 150 265
+                 Q190 240 235 255
+                 V145
+                 Q190 130 150 155 Z"></path>
+        <path d="M150 155 V265"></path>
+    </g>
+
+    <text x="150" y="310" text-anchor="middle" font-family="Georgia, serif" font-size="18" fill="#786b5d">
+        No Cover Available
+    </text>
+</svg>
