@@ -139,6 +139,86 @@ main h2 {
     color: var(--color-text-muted);
     padding: 2rem;
 }
+
+/* Book title links */
+
+.book-title-link {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.book-title-link:hover {
+    color: #946b45;
+    text-decoration: underline;
+}
+
+/* Book detail page */
+
+.book-details {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 1.5rem;
+    color: #946b45;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+.book-details-card {
+    background-color: #fffaf1;
+    border: 1px solid #ded4c5;
+    border-radius: 12px;
+    padding: clamp(1rem, 4vw, 2rem);
+}
+
+.book-details-header h2 {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+.book-details-author {
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+}
+
+.book-details-genre {
+    color: #786b5d;
+    margin-bottom: 1rem;
+}
+
+.book-details-section {
+    border-top: 1px solid #ded4c5;
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+}
+
+.book-details-section h3 {
+    margin-bottom: 1rem;
+}
+
+.book-metadata {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem 1rem;
+}
+
+.book-metadata dt {
+    color: #786b5d;
+}
+
+.book-metadata dd {
+    font-weight: 600;
+    margin: 0;
+}
+
 footer {
     background-color: var(--color-surface);
     border-top: 1px solid var(--color-border);

@@ -26,4 +26,4 @@ def book_details(book_id):
     if book is None:
         abort(404)
 
-    return f"{book['title']} by {book['author']}"
+    return render_template("book_details.html", book=book)

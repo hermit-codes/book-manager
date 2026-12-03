@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}{{ book.title }} | Book Manager{% endblock %}
+
+{% block content %}
+<section class="book-details">
+    <a class="back-link" href="{{ url_for('library') }}">
+        &larr; Back to Library
+    </a>
+
+    <div class="book-details-card">
+        <div class="book-details-header">
+            <h2>{{ book.title }}</h2>
+            <p class="book-details-author">{{ book.author }}</p>
+            <p class="book-details-genre">{{ book.genre }}</p>
+
+            {% if book.status == "Currently Reading" %}
+                <span class="book-status status-reading">
+                    {{ book.status }}
+                </span>
+            {% elif book.status == "Not Started" %}
+                <span class="book-status status-not-started">
+                    {{ book.status }}
+                </span>
+            {% elif book.status == "Finished" %}
+                <span class="book-status status-finished">
+                    {{ book.status }}
+                </span>
+            {% endif %}
+        </div>
+
+        <div class="book-details-section">
+            <h3>Book Information</h3>
+
+            <dl class="book-metadata">
+                <dt>Genre</dt>
+                <dd>{{ book.genre }}</dd>
+
+                <dt>Total Pages</dt>
+                <dd>{{ book.total_pages }}</dd>
+
+                <dt>Pages Read</dt>
+                <dd>{{ book.pages_read }}</dd>
+            </dl>
+        </div>
+    </div>
+</section>
+{% endblock %}
