@@ -22,7 +22,7 @@ A personal book management application for organizing, tracking, and managing a 
 
 ## Development Milestones
 
-- [ ] 01 — Static book collection website
+- [x] 01 — Static book collection website
 - [ ] 02 — Flask application
 - [ ] 03 — Dynamic book collection
 - [ ] 04 — Add books
